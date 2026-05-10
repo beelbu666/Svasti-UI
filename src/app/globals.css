@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Svasti Nepal Design System Colors */
+  --color-svasti-primary: #00193c;
+  --color-svasti-primary-container: #002d62;
+  --color-svasti-secondary: #b60e3d;
+  --color-svasti-secondary-container: #da3054;
+  --color-svasti-surface: #f7f9fb;
+  --color-svasti-surface-container-low: #f2f4f6;
+  --color-svasti-surface-container: #eceef0;
+  --color-svasti-surface-container-highest: #e0e3e5;
+  --color-svasti-surface-container-lowest: #ffffff;
+  --color-svasti-on-surface: #191c1e;
+  --color-svasti-on-surface-variant: #43474f;
+  --color-svasti-outline-variant: #c4c6d1;
+  --color-svasti-outline: #747781;
+  --color-svasti-primary-fixed: #d7e2ff;
+  --color-svasti-primary-fixed-dim: #abc7ff;
+  --color-svasti-on-primary-container: #7796d1;
+  --color-svasti-on-primary: #ffffff;
+  --color-svasti-secondary-fixed: #ffdadb;
+  --color-svasti-secondary-fixed-dim: #ffb2b8;
+  --color-svasti-on-secondary-container: #fffbff;
+  --color-svasti-surface-tint: #3e5e95;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #f7f9fb;
+  --foreground: #191c1e;
+  --card: #ffffff;
+  --card-foreground: #191c1e;
+  --popover: #ffffff;
+  --popover-foreground: #191c1e;
+  --primary: #00193c;
+  --primary-foreground: #ffffff;
+  --secondary: #eceef0;
+  --secondary-foreground: #00193c;
+  --muted: #f2f4f6;
+  --muted-foreground: #43474f;
+  --accent: #d7e2ff;
+  --accent-foreground: #001b3f;
+  --destructive: #b60e3d;
+  --border: #c4c6d1;
+  --input: #c4c6d1;
+  --ring: #3e5e95;
+  --chart-1: #3e5e95;
+  --chart-2: #7796d1;
+  --chart-3: #b60e3d;
+  --chart-4: #da3054;
+  --chart-5: #d7e2ff;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #191c1e;
+  --sidebar-primary: #00193c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f2f4f6;
+  --sidebar-accent-foreground: #00193c;
+  --sidebar-border: #c4c6d1;
+  --sidebar-ring: #3e5e95;
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-svasti-surface text-svasti-on-surface;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c4c6d1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #747781;
+}
+
+/* Utility classes */
+.level-1-card {
+  background: #FFFFFF;
+  box-shadow: 0px 4px 20px rgba(0, 33, 71, 0.05);
+  border-radius: 16px;
+}
+
+.bento-blue-gradient {
+  background: linear-gradient(135deg, #3e5e95 0%, #00193c 100%);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Page transition wrapper */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms ease-out, transform 300ms ease-out;
+}

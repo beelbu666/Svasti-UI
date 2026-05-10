@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Services | Svasti Nepal - Affordable Digital Care</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#fffbff",
+                        "surface-container": "#eceef0",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#c4c6d1",
+                        "surface-container-high": "#e6e8ea",
+                        "tertiary": "#091a2d",
+                        "secondary-container": "#da3054",
+                        "on-surface-variant": "#43474f",
+                        "on-surface": "#191c1e",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#8797af",
+                        "primary": "#00193c",
+                        "secondary-fixed-dim": "#ffb2b8",
+                        "secondary-fixed": "#ffdadb",
+                        "outline": "#747781",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "on-secondary-fixed-variant": "#91002d",
+                        "secondary": "#b60e3d",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "surface-container-low": "#f2f4f6",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#191c1e",
+                        "tertiary-container": "#1f2f43",
+                        "inverse-surface": "#2d3133",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e0e3e5",
+                        "on-secondary-fixed": "#40000f",
+                        "on-primary-fixed-variant": "#24467c",
+                        "primary-fixed": "#d7e2ff",
+                        "tertiary-fixed": "#d3e4fe",
+                        "surface": "#f7f9fb",
+                        "on-primary-fixed": "#001b3f",
+                        "primary-container": "#002d62",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#f7f9fb",
+                        "primary-fixed-dim": "#abc7ff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#abc7ff",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary-container": "#7796d1",
+                        "surface-tint": "#3e5e95",
+                        "surface-dim": "#d8dadc",
+                        "inverse-on-surface": "#eff1f3",
+                        "error": "#ba1a1a",
+                        "background": "#f7f9fb",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "lg": "40px",
+                        "xl": "64px",
+                        "sm": "12px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "max-width": "1280px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-max-width mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-primary">Svasti Nepal</div>
+<nav class="hidden md:flex items-center space-x-md">
+<a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#">Find a Doctor</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-primary border-b-2 border-primary pb-1 font-bold" href="#">Services</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#">Research</a>
+<a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary p-2 rounded-full hover:bg-surface-container-low transition-all">language</button>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md transition-transform active:scale-95">Login/Sign up</button>
+</div>
+</div>
+</header>
+<main class="pt-24 max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Hero Section -->
+<div class="text-center mb-xl">
+<div class="inline-flex items-center gap-2 bg-primary-fixed text-on-primary-fixed px-4 py-1.5 rounded-full text-caption font-bold mb-6">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+Universal Health Ecosystem for Nepal
+</div>
+<h1 class="font-display-lg text-display-lg text-primary mb-4">Empowering Citizens,<br/>Affordable Digital Care</h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">Svasti Nepal unifies doctors, labs, and insurance into one national healthcare system.</p>
+</div>
+<!-- Key Service Offerings -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-xl">
+<!-- Rural Outreach & Tele-Health -->
+<div class="group bg-surface-container-lowest p-md rounded-xl border border-outline-variant/30 hover:border-primary/30 transition-all flex flex-col">
+<div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary mb-md">
+<span class="material-symbols-outlined text-[28px]">videocam</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mb-2">Rural Outreach &amp; Tele-Health</h3>
+<p class="text-body-md text-on-surface-variant flex-grow">Prioritizing remote districts with HD video consultations and satellite-link compatible health portals.</p>
+</div>
+<!-- Citizen Health Wallet & AI -->
+<div class="group bg-surface-container-lowest p-md rounded-xl border border-outline-variant/30 hover:border-primary/30 transition-all flex flex-col">
+<div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary mb-md">
+<span class="material-symbols-outlined text-[28px]">account_balance_wallet</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mb-2">Citizen Health Wallet &amp; AI</h3>
+<p class="text-body-md text-on-surface-variant flex-grow">A unified interface for records, insurance claims, and 24/7 personalized care via Svasti AI Helper.</p>
+</div>
+<!-- Affordable Meds & Labs -->
+<div class="group bg-surface-container-lowest p-md rounded-xl border border-outline-variant/30 hover:border-primary/30 transition-all flex flex-col">
+<div class="w-12 h-12 rounded-full bg-primary/5 flex items-center justify-center text-primary mb-md">
+<span class="material-symbols-outlined text-[28px]">medical_services</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-primary mb-2">Affordable Meds &amp; Labs</h3>
+<p class="text-body-md text-on-surface-variant flex-grow">Automated report syncing from any lab in Nepal and home delivery of medicines.</p>
+</div>
+<!-- Freelance Care Network -->
+<div class="group bg-primary p-md rounded-xl shadow-lg flex flex-col text-on-primary">
+<div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-white mb-md">
+<span class="material-symbols-outlined text-[28px]">groups</span>
+</div>
+<h3 class="font-title-lg text-title-lg mb-2">Freelance Care Network</h3>
+<p class="text-body-md opacity-90 flex-grow">Access to freelance doctors and nurses for home checkups and specialized community care.</p>
+</div>
+</div>
+<!-- Hospital Operating System Section -->
+<section class="mb-xl py-xl px-md rounded-3xl bg-surface-container-low border border-outline-variant/20">
+<div class="text-center mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Hospital Operating System</h2>
+<p class="text-on-surface-variant">Full hospital automation system for modern healthcare facilities.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter max-w-6xl mx-auto">
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-2">payments</span>
+<h4 class="font-bold text-primary mb-1">Smart Billing</h4>
+<p class="text-caption text-on-surface-variant">Automated insurance adjudication systems for faster processing.</p>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-2">science</span>
+<h4 class="font-bold text-primary mb-1">Advanced LIS</h4>
+<p class="text-caption text-on-surface-variant">Laboratory Information System with machine-to-cloud lab results ingestion.</p>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-2">badge</span>
+<h4 class="font-bold text-primary mb-1">Care Team HR</h4>
+<p class="text-caption text-on-surface-variant">Efficient shift scheduling and coordination for medical staff.</p>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-2">inventory_2</span>
+<h4 class="font-bold text-primary mb-1">Supply Chain</h4>
+<p class="text-caption text-on-surface-variant">End-to-end logistics tracking for medications and equipment.</p>
+</div>
+</div>
+</section>
+<!-- Clinical AI System Section -->
+<section class="mb-xl overflow-hidden rounded-3xl bg-primary text-on-primary">
+<div class="grid grid-cols-1 lg:grid-cols-2">
+<div class="p-xl flex flex-col justify-center">
+<div class="inline-flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full text-caption font-bold mb-6 w-fit">
+<span class="material-symbols-outlined text-[18px]">settings_suggest</span>
+Clinical AI System
+</div>
+<h2 class="font-headline-lg text-headline-lg mb-6">Intelligent Clinical Support</h2>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim">check_circle</span>
+<div>
+<p class="font-bold">Contraindication Detection</p>
+<p class="text-caption opacity-80">Real-time alerts for drug-drug and drug-condition conflicts.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim">check_circle</span>
+<div>
+<p class="font-bold">Allergy Checking</p>
+<p class="text-caption opacity-80">Automated verification against patient's known allergy profile.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim">check_circle</span>
+<div>
+<p class="font-bold">Dose Optimization</p>
+<p class="text-caption opacity-80">Personalized dosage suggestions based on patient metrics.</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary-fixed-dim">check_circle</span>
+<div>
+<p class="font-bold">Better Alternatives</p>
+<p class="text-caption opacity-80">AI-driven recommendations for cost-effective or more effective medications.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="bg-primary-container p-xl flex items-center justify-center relative">
+<!-- Mimicking the UI from the screenshot -->
+<div class="bg-surface rounded-2xl shadow-2xl w-full max-w-md overflow-hidden text-on-surface">
+<div class="p-4 border-b border-outline-variant/20 flex justify-between items-center bg-surface-bright">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">stethoscope</span>
+<span class="font-bold text-sm">Doctor Panel</span>
+</div>
+</div>
+<div class="p-6">
+<div class="bg-primary/5 p-4 rounded-xl mb-4 border-l-4 border-primary">
+<p class="text-primary font-bold text-sm">Azithromycin 500mg</p>
+<p class="text-caption text-on-surface-variant">Recommended alternative</p>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-bold transition-transform active:scale-95 shadow-md">Approve</button>
+</div>
+<div class="bg-surface-container-low px-4 py-3 flex justify-between items-center text-[10px] text-on-surface-variant uppercase tracking-widest font-bold">
+<div class="flex gap-4">
+<span>Home</span>
+<span>Research</span>
+<span>Students</span>
+</div>
+<div class="flex gap-2">
+<span class="text-primary border-b-2 border-primary">Services</span>
+<span>Contact</span>
+</div>
+</div>
+</div>
+<!-- Decorative circle -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 border border-white/5 rounded-full pointer-events-none"></div>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="text-center py-xl">
+<h2 class="font-display-lg text-headline-lg text-primary mb-4">Ready to modernize?</h2>
+<p class="text-on-surface-variant mb-8">Join Nepal's digital healthcare system</p>
+<button class="bg-primary text-on-primary px-lg py-md rounded-xl font-bold text-title-lg shadow-lg hover:shadow-xl hover:brightness-110 transition-all">Partner With Us</button>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/20 rounded-t-xl mt-xl">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-xl max-w-max-width mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="font-title-lg text-title-lg font-bold text-primary mb-4">Svasti Nepal</div>
+<p class="text-body-md text-on-surface-variant mb-4">Advancing healthcare excellence through technology and compassion.</p>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-primary mb-4">Quick Links</h4>
+<ul class="space-y-2">
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-all hover:underline" href="#">Our Impact</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-all hover:underline" href="#">Mission</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-all hover:underline" href="#">Privacy</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-all hover:underline" href="#">Terms</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-primary mb-4">Contact Us</h4>
+<p class="text-body-md text-on-surface-variant mb-2">Gairidhara, Kathmandu</p>
+<p class="text-body-md text-on-surface-variant mb-2">+977 01-XXXXXXX</p>
+<a class="text-secondary font-bold hover:underline" href="#">Emergency Contact</a>
+</div>
+<div>
+<h4 class="font-label-md text-label-md font-bold text-primary mb-4">Stay Connected</h4>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">social_leaderboard</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">mail</span>
+<span class="material-symbols-outlined text-primary cursor-pointer">location_on</span>
+</div>
+</div>
+</div>
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-md border-t border-outline-variant/10">
+<p class="text-caption text-on-surface-variant">© 2026 Svasti Nepal. Proudly serving the 77 districts.</p>
+</div>
+</footer>
+</body></html>
