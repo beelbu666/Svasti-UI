@@ -43,7 +43,7 @@ export default function Home() {
   const isPortal = currentPage === 'patient-portal';
 
   return (
-    <div className="min-h-screen bg-[#f7f9fb]">
+    <div className={`min-h-screen transition-colors duration-300 ${currentPage === 'home' ? 'bg-white' : 'bg-[#f7f9fb]'}`}>
       {!isPortal && (
         <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
       )}

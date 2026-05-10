@@ -24,58 +24,73 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
     return currentPage === page;
   };
 
+  // Dynamic background: white on home, tinted on other pages
+  const isHome = currentPage === 'home';
+
   return (
-    <nav className="fixed top-0 w-full z-50 bg-[#f7f9fb]/90 backdrop-blur-md border-b border-[#c4c6d1]/30 shadow-sm">
-      <div className="flex justify-between items-center w-full px-4 md:px-12 py-4 max-w-[1280px] mx-auto">
+    <nav className={`fixed top-0 w-full z-50 backdrop-blur-xl border-b transition-colors duration-300 ${
+      isHome
+        ? 'bg-white/80 border-[#f1f5f9]'
+        : 'bg-[#f7f9fb]/90 border-[#c4c6d1]/30'
+    }`}>
+      <div className="flex justify-between items-center w-full px-6 md:px-12 py-4 max-w-[1200px] mx-auto">
         {/* Logo */}
         <button
           onClick={() => onNavigate('home')}
-          className="text-2xl font-semibold font-bold text-[#00193c] hover:opacity-80 transition-opacity"
+          className="text-[22px] font-bold tracking-tight text-[#00193c] hover:opacity-70 transition-opacity"
         >
-          Svasti Nepal
+          <span className="bg-gradient-to-r from-[#00193c] to-[#0e4a7a] bg-clip-text text-transparent">
+            Svasti
+          </span>
+          <span className="text-[#00193c]"> Nepal</span>
         </button>
 
-        {/* Desktop Nav Links */}
-        <div className="hidden md:flex gap-8 items-center">
+        {/* Desktop Nav Links - hidden on mobile and below md */}
+        <div className="hidden md:flex gap-10 items-center">
           {navLinks.map((link) => (
             <button
               key={link.label}
               onClick={() => onNavigate(link.page)}
-              className={`text-sm font-medium uppercase tracking-wider transition-colors ${
+              className={`text-[14px] font-medium tracking-wide transition-all duration-200 ${
                 isActive(link.page) && link.label !== 'Contact'
-                  ? 'text-[#00193c] border-b-2 border-[#00193c] pb-1 font-bold'
-                  : 'text-[#43474f] hover:text-[#00193c]'
+                  ? 'text-[#00193c] font-semibold'
+                  : 'text-[#64748b] hover:text-[#00193c]'
               }`}
             >
               {link.label}
+              {isActive(link.page) && link.label !== 'Contact' && (
+                <span className="block w-5 h-0.5 bg-[#38bdf8] rounded-full mt-1 mx-auto"></span>
+              )}
             </button>
           ))}
         </div>
 
         {/* Right Side */}
-        <div className="flex items-center gap-4">
-          <button className="material-symbols-outlined text-[#43474f] cursor-pointer hover:text-[#00193c] transition-colors">
+        <div className="flex items-center gap-3">
+          <button className="hidden sm:flex material-symbols-outlined text-[#94a3b8] cursor-pointer hover:text-[#38bdf8] transition-colors text-[22px]">
             language
           </button>
           <button
             onClick={() => onNavigate('patient-portal')}
-            className="bg-[#00193c] text-white py-2 rounded-full text-sm font-medium hover:opacity-90 active:scale-95 transition-all w-10 h-10 flex items-center justify-center p-0"
+            className="bg-[#00193c] text-white py-2 rounded-full text-sm font-medium hover:opacity-90 active:scale-95 transition-all w-9 h-9 flex items-center justify-center p-0"
           >
-            <span className="material-symbols-outlined">person</span>
+            <span className="material-symbols-outlined text-[18px]">person</span>
           </button>
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Toggle - only visible below md breakpoint */}
           <button
-            className="md:hidden material-symbols-outlined text-[#43474f] cursor-pointer"
+            className="flex md:hidden items-center justify-center w-9 h-9 rounded-full hover:bg-[#f1f5f9] transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
-            {mobileMenuOpen ? 'close' : 'menu'}
+            <span className={`material-symbols-outlined text-[#64748b] text-[22px] transition-transform duration-200 ${mobileMenuOpen ? 'rotate-90' : ''}`}>
+              {mobileMenuOpen ? 'close' : 'menu'}
+            </span>
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-t border-[#c4c6d1]/30 px-4 py-4 space-y-3">
+        <div className="md:hidden bg-white border-t border-[#f1f5f9] px-6 py-5 space-y-1">
           {navLinks.map((link) => (
             <button
               key={link.label}
@@ -83,15 +98,19 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 onNavigate(link.page);
                 setMobileMenuOpen(false);
               }}
-              className={`block w-full text-left text-sm font-medium uppercase tracking-wider py-2 transition-colors ${
+              className={`block w-full text-left text-[15px] font-medium tracking-wide py-3 px-4 rounded-xl transition-colors ${
                 isActive(link.page) && link.label !== 'Contact'
-                  ? 'text-[#00193c] font-bold'
-                  : 'text-[#43474f] hover:text-[#00193c]'
+                  ? 'text-[#00193c] font-semibold bg-[#f0f7ff]'
+                  : 'text-[#64748b] hover:text-[#00193c] hover:bg-[#f8fafc]'
               }`}
             >
               {link.label}
             </button>
           ))}
+          <button className="sm:hidden flex items-center gap-2 w-full text-left text-[15px] font-medium tracking-wide py-3 px-4 rounded-xl text-[#64748b] hover:text-[#00193c] hover:bg-[#f8fafc] transition-colors">
+            <span className="material-symbols-outlined text-[18px]">language</span>
+            Language
+          </button>
         </div>
       )}
     </nav>
