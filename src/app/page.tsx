@@ -10,6 +10,7 @@ import FindDoctorPage from '@/components/svasti/FindDoctorPage';
 import ResearchFeedPage from '@/components/svasti/ResearchFeedPage';
 import ResearchArticlePage from '@/components/svasti/ResearchArticlePage';
 import PatientPortalPage from '@/components/svasti/PatientPortalPage';
+import ContactPage from '@/components/svasti/ContactPage';
 
 interface Article {
   id: number;
@@ -30,6 +31,7 @@ const pageVariants = {
 export default function Home() {
   const [currentPage, setCurrentPage] = useState<PageName>('home');
   const [selectedArticle, setSelectedArticle] = useState<Article | null>(null);
+  const [lang, setLang] = useState<'en' | 'np'>('en');
 
   const handleNavigate = useCallback((page: PageName) => {
     setCurrentPage(page);
@@ -43,9 +45,9 @@ export default function Home() {
   const isPortal = currentPage === 'patient-portal';
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${currentPage === 'home' ? 'bg-white' : 'bg-[#f7f9fb]'}`}>
+    <div className={`min-h-screen transition-colors duration-300 ${currentPage === 'patient-portal' ? 'bg-[#f7f9fb]' : 'bg-white'}`}>
       {!isPortal && (
-        <Navbar currentPage={currentPage} onNavigate={handleNavigate} />
+        <Navbar currentPage={currentPage} onNavigate={handleNavigate} lang={lang} onLangChange={setLang} />
       )}
 
       <AnimatePresence mode="wait">
@@ -96,6 +98,12 @@ export default function Home() {
           )}
           {currentPage === 'patient-portal' && (
             <PatientPortalPage onNavigate={handleNavigate} />
+          )}
+          {currentPage === 'contact' && (
+            <div>
+              <ContactPage />
+              <Footer onNavigate={handleNavigate} />
+            </div>
           )}
         </motion.div>
       </AnimatePresence>

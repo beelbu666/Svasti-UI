@@ -96,10 +96,10 @@ const articles: Article[] = [
 const categories = ['All', 'Clinical Studies', 'Health Policy', 'Technology', 'Community Health'];
 
 const categoryColors: Record<string, string> = {
-  'Clinical Studies': 'bg-[#d7e2ff] text-[#001b3f]',
-  'Health Policy': 'bg-[#ffdadb] text-[#b60e3d]',
-  Technology: 'bg-[#eceef0] text-[#00193c]',
-  'Community Health': 'bg-green-100 text-green-800',
+  'Clinical Studies': 'bg-[#f0f7ff] text-[#0c4a6e]',
+  'Health Policy': 'bg-[#fef2f2] text-[#991b1b]',
+  Technology: 'bg-[#f8fafc] text-[#475569]',
+  'Community Health': 'bg-[#f0fdf4] text-[#166534]',
 };
 
 export default function ResearchFeedPage({ onNavigate, onSelectArticle }: ResearchFeedPageProps) {
@@ -115,18 +115,18 @@ export default function ResearchFeedPage({ onNavigate, onSelectArticle }: Resear
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="mt-24 max-w-[1280px] mx-auto px-4 md:px-12"
+      className="mt-24 max-w-[1200px] mx-auto px-6 md:px-12"
     >
       {/* Page Header */}
       <div className="text-center mb-12 pt-8">
-        <div className="inline-flex items-center gap-2 bg-[#d7e2ff] text-[#001b3f] px-4 py-1.5 rounded-full text-xs font-bold mb-6">
-          <span className="material-symbols-outlined text-lg">science</span>
+        <div className="inline-flex items-center gap-2 bg-[#f0f7ff] text-[#0c4a6e] px-4 py-1.5 rounded-full text-xs font-bold mb-6 border border-[#bfdbfe]/50">
+          <span className="material-symbols-outlined text-[#38bdf8] text-lg">science</span>
           Svasti Research Platform
         </div>
-        <h1 className="text-[32px] sm:text-[40px] md:text-[48px] font-bold leading-[40px] sm:leading-[48px] md:leading-[56px] text-[#00193c] mb-4">
+        <h1 className="text-[32px] sm:text-[40px] md:text-[48px] font-bold leading-[40px] sm:leading-[48px] md:leading-[56px] mb-4 bg-gradient-to-r from-[#00193c] via-[#0e4a7a] to-[#38bdf8] bg-clip-text text-transparent">
           Research & Insights
         </h1>
-        <p className="text-lg text-[#43474f] max-w-2xl mx-auto">
+        <p className="text-lg text-[#64748b] max-w-2xl mx-auto">
           Data-driven health research and policy insights from Nepal&apos;s healthcare ecosystem.
         </p>
       </div>
@@ -140,7 +140,7 @@ export default function ResearchFeedPage({ onNavigate, onSelectArticle }: Resear
             className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
               selectedCategory === category
                 ? 'bg-[#00193c] text-white'
-                : 'bg-white text-[#43474f] border border-[#c4c6d1]/30 hover:border-[#00193c]/30 hover:text-[#00193c]'
+                : 'bg-[#f8fafc] text-[#64748b] border border-[#f1f5f9] hover:border-[#e2e8f0] hover:text-[#00193c]'
             }`}
           >
             {category}
@@ -158,18 +158,17 @@ export default function ResearchFeedPage({ onNavigate, onSelectArticle }: Resear
               onSelectArticle(article);
               onNavigate('research-article');
             }}
-            className="bg-white rounded-xl border border-[#c4c6d1]/30 hover:border-[#00193c]/30 transition-all cursor-pointer overflow-hidden"
-            style={{ boxShadow: '0px 4px 20px rgba(0,33,71,0.05)' }}
+            className="bg-white rounded-2xl border border-[#f1f5f9] hover:border-[#e2e8f0] hover:shadow-[0_8px_32px_rgba(0,25,60,0.06)] transition-all cursor-pointer overflow-hidden"
           >
             {/* Thumbnail Placeholder */}
-            <div className="h-48 bg-gradient-to-br from-[#eceef0] to-[#d7e2ff] flex items-center justify-center">
+            <div className="h-48 bg-gradient-to-br from-[#f0f7ff] to-[#e0f2fe] flex items-center justify-center">
               <span className="material-symbols-outlined text-[64px] text-[#00193c]/10">article</span>
             </div>
 
             {/* Content */}
             <div className="p-6 space-y-4">
               {/* Category Badge */}
-              <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${categoryColors[article.category] || 'bg-[#eceef0] text-[#00193c]'}`}>
+              <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${categoryColors[article.category] || 'bg-[#f8fafc] text-[#475569]'}`}>
                 {article.category}
               </span>
 
@@ -177,23 +176,23 @@ export default function ResearchFeedPage({ onNavigate, onSelectArticle }: Resear
                 {article.title}
               </h3>
 
-              <p className="text-sm text-[#43474f] leading-6 line-clamp-3">
+              <p className="text-sm text-[#64748b] leading-6 line-clamp-3">
                 {article.excerpt}
               </p>
 
               {/* Meta */}
-              <div className="flex items-center justify-between text-xs text-[#747781] pt-2 border-t border-[#c4c6d1]/20">
+              <div className="flex items-center justify-between text-xs text-[#94a3b8] pt-2 border-t border-[#f1f5f9]">
                 <span className="flex items-center gap-1">
-                  <span className="material-symbols-outlined text-sm">person</span>
+                  <span className="material-symbols-outlined text-sm text-[#94a3b8]">person</span>
                   {article.author}
                 </span>
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1">
-                    <span className="material-symbols-outlined text-sm">calendar_today</span>
+                    <span className="material-symbols-outlined text-sm text-[#94a3b8]">calendar_today</span>
                     {article.date}
                   </span>
                   <span className="flex items-center gap-1">
-                    <span className="material-symbols-outlined text-sm">schedule</span>
+                    <span className="material-symbols-outlined text-sm text-[#94a3b8]">schedule</span>
                     {article.readTime}
                   </span>
                 </div>
@@ -206,9 +205,9 @@ export default function ResearchFeedPage({ onNavigate, onSelectArticle }: Resear
       {/* Empty State */}
       {filteredArticles.length === 0 && (
         <div className="text-center py-16">
-          <span className="material-symbols-outlined text-[64px] text-[#c4c6d1] mb-4 block">search_off</span>
+          <span className="material-symbols-outlined text-[64px] text-[#e2e8f0] mb-4 block">search_off</span>
           <h3 className="text-xl font-medium text-[#00193c] mb-2">No articles found</h3>
-          <p className="text-[#43474f]">Try selecting a different category.</p>
+          <p className="text-[#64748b]">Try selecting a different category.</p>
         </div>
       )}
     </motion.main>

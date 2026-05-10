@@ -2,25 +2,33 @@
 
 import React, { useState } from 'react';
 
-export type PageName = 'home' | 'services' | 'find-doctor' | 'research' | 'research-article' | 'patient-portal';
+export type PageName = 'home' | 'services' | 'find-doctor' | 'research' | 'research-article' | 'patient-portal' | 'contact';
 
 interface NavbarProps {
   currentPage: PageName;
   onNavigate: (page: PageName) => void;
+  lang?: 'en' | 'np';
+  onLangChange?: (lang: 'en' | 'np') => void;
 }
 
-export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
+export default function Navbar({ currentPage, onNavigate, lang: propLang, onLangChange }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [lang, setLang] = useState<'en' | 'np'>(propLang ?? 'en');
+
+  const handleLangToggle = () => {
+    const newLang = lang === 'en' ? 'np' : 'en';
+    setLang(newLang);
+    onLangChange?.(newLang);
+  };
 
   const navLinks: { label: string; page: PageName }[] = [
     { label: 'Find a Doctor', page: 'find-doctor' },
     { label: 'Services', page: 'services' },
     { label: 'Research', page: 'research' },
-    { label: 'Contact', page: 'home' },
+    { label: 'Contact', page: 'contact' },
   ];
 
   const isActive = (page: PageName) => {
-    if (page === 'home') return currentPage === 'home';
     return currentPage === page;
   };
 
@@ -31,7 +39,7 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
     <nav className={`fixed top-0 w-full z-50 backdrop-blur-xl border-b transition-colors duration-300 ${
       isHome
         ? 'bg-white/80 border-[#f1f5f9]'
-        : 'bg-[#f7f9fb]/90 border-[#c4c6d1]/30'
+        : 'bg-white/90 border-[#f1f5f9]'
     }`}>
       <div className="flex justify-between items-center w-full px-6 md:px-12 py-4 max-w-[1200px] mx-auto">
         {/* Logo */}
@@ -52,13 +60,13 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
               key={link.label}
               onClick={() => onNavigate(link.page)}
               className={`text-[14px] font-medium tracking-wide transition-all duration-200 ${
-                isActive(link.page) && link.label !== 'Contact'
+                isActive(link.page)
                   ? 'text-[#00193c] font-semibold'
                   : 'text-[#64748b] hover:text-[#00193c]'
               }`}
             >
               {link.label}
-              {isActive(link.page) && link.label !== 'Contact' && (
+              {isActive(link.page) && (
                 <span className="block w-5 h-0.5 bg-[#38bdf8] rounded-full mt-1 mx-auto"></span>
               )}
             </button>
@@ -67,12 +75,18 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
 
         {/* Right Side */}
         <div className="flex items-center gap-3">
-          <button className="hidden sm:flex material-symbols-outlined text-[#94a3b8] cursor-pointer hover:text-[#38bdf8] transition-colors text-[22px]">
+          {/* Language Toggle */}
+          <button
+            onClick={handleLangToggle}
+            className="hidden sm:flex items-center gap-1.5 material-symbols-outlined text-[#94a3b8] cursor-pointer hover:text-[#38bdf8] transition-colors text-[22px]"
+          >
             language
+            <span className="text-[11px] font-semibold tracking-wide not-italic">{lang === 'en' ? 'EN' : 'NE'}</span>
           </button>
+          {/* Profile Button */}
           <button
             onClick={() => onNavigate('patient-portal')}
-            className="bg-[#00193c] text-white py-2 rounded-full text-sm font-medium hover:opacity-90 active:scale-95 transition-all w-9 h-9 flex items-center justify-center p-0"
+            className="bg-gradient-to-br from-[#38bdf8] to-[#0284c7] text-white py-2 rounded-full text-sm font-medium hover:opacity-90 active:scale-95 transition-all w-9 h-9 flex items-center justify-center p-0"
           >
             <span className="material-symbols-outlined text-[18px]">person</span>
           </button>
@@ -99,7 +113,7 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
                 setMobileMenuOpen(false);
               }}
               className={`block w-full text-left text-[15px] font-medium tracking-wide py-3 px-4 rounded-xl transition-colors ${
-                isActive(link.page) && link.label !== 'Contact'
+                isActive(link.page)
                   ? 'text-[#00193c] font-semibold bg-[#f0f7ff]'
                   : 'text-[#64748b] hover:text-[#00193c] hover:bg-[#f8fafc]'
               }`}
@@ -107,9 +121,12 @@ export default function Navbar({ currentPage, onNavigate }: NavbarProps) {
               {link.label}
             </button>
           ))}
-          <button className="sm:hidden flex items-center gap-2 w-full text-left text-[15px] font-medium tracking-wide py-3 px-4 rounded-xl text-[#64748b] hover:text-[#00193c] hover:bg-[#f8fafc] transition-colors">
+          <button
+            onClick={handleLangToggle}
+            className="sm:hidden flex items-center gap-2 w-full text-left text-[15px] font-medium tracking-wide py-3 px-4 rounded-xl text-[#64748b] hover:text-[#00193c] hover:bg-[#f8fafc] transition-colors"
+          >
             <span className="material-symbols-outlined text-[18px]">language</span>
-            Language
+            Language: {lang === 'en' ? 'English' : 'नेपाली'}
           </button>
         </div>
       )}
